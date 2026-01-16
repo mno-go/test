@@ -34,6 +34,20 @@ npm run build
 
 ## GitHub Pages Deployment
 
+### Option 1: Automatic with GitHub Actions (Recommended)
+
+1. Add `OPENAI_API_KEY` to your repository secrets:
+   - Go to Settings → Secrets and variables → Actions
+   - Add new repository secret: `OPENAI_API_KEY`
+
+2. Enable GitHub Pages:
+   - Go to Settings → Pages
+   - Source: GitHub Actions
+
+3. Push to main branch - deployment happens automatically!
+
+### Option 2: Manual with gh-pages
+
 ```bash
 # Set environment variables
 export VITE_OPENAI_API_KEY="your-openai-api-key"
@@ -41,7 +55,18 @@ export GITHUB_PAGES_BASE="/your-repo-name/"
 
 # Build and deploy
 npm run build
-# Push dist/ to gh-pages branch
+npm run deploy
+```
+
+### Option 3: Manual build and push
+
+```bash
+# Build
+export VITE_OPENAI_API_KEY="your-openai-api-key"
+export GITHUB_PAGES_BASE="/your-repo-name/"
+npm run build
+
+# Push dist/ folder to gh-pages branch manually
 ```
 
 ## Architecture
